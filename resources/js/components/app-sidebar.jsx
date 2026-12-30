@@ -1,10 +1,12 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { BookOpen, FolderGit2, LayoutGrid, UserPlus } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
-import {index} from '@/actions/App/Http/Controllers/ProductController'
+import {index as ProductIndedx} from '@/actions/App/Http/Controllers/ProductController'
+import {index as CustomerIndex} from '@/actions/App/Http/Controllers/CustomerController'
+import {create as CustomerCreate} from '@/actions/App/Http/Controllers/CustomerController'
 import {
     Sidebar,
     SidebarContent,
@@ -24,8 +26,18 @@ const mainNavItems = [
     },
     {
         title: 'Products',
-        href: index(),
+        href: ProductIndedx(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Manage Customers',
+        href: CustomerIndex(),
+        icon: UserPlus,
+    },
+    {
+        title: 'Add Cusotmers',
+        href: CustomerCreate(),
+        icon: UserPlus,
     },
 ];
 
