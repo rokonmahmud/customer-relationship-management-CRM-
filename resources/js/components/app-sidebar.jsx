@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, UserPlus } from 'lucide-react';
+import { BookOpen, FolderGit2, LayoutGrid, UserPlus, UserCheckIcon} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -35,10 +35,21 @@ const mainNavItems = [
         icon: UserPlus,
     },
     {
-        title: 'Add Cusotmers',
+        title: 'Add Customers',
         href: CustomerCreate(),
         icon: UserPlus,
     },
+    {
+        title: 'Manage Employee',
+        href: '',
+        icon: UserCheckIcon,
+    },
+    {
+        title: 'Add Employee',
+        href: '',
+        icon: UserPlus,
+    },
+    
 ];
 
 const footerNavItems = [

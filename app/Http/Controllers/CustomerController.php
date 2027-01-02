@@ -12,7 +12,9 @@ class CustomerController extends Controller
      */
     public function index()
     {
-        return inertia('Customers/index');
+        $customersData = Customer::all();
+
+        return inertia('Customers/index', ['customersData' => $customersData]);
     }
 
     /**
@@ -28,7 +30,21 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Customer::create([
+            'name' => $request['name'],
+            'phone' => $request['phone'],
+            'email' => $request['email'],
+            'company_name' => $request['company_name'],
+            'designation' => $request['designation'],
+            'city' => $request['city'],
+            'source' => $request['source'],
+            'status' => $request['status'],
+            'assigned_to' => $request['assigned_to'],
+            'address' => $request['address'],
+            'notes' => $request['notes'],
+        ]);
+
+        return to_route('customers.index');
     }
 
     /**
@@ -44,7 +60,7 @@ class CustomerController extends Controller
      */
     public function edit(Customer $customer)
     {
-        //
+        return inertia('Customers/edit_customer', ['customer' => $customer]);
     }
 
     /**
@@ -52,7 +68,21 @@ class CustomerController extends Controller
      */
     public function update(Request $request, Customer $customer)
     {
-        //
+        $customer->update([
+            'name' => $request['name'],
+            'phone' => $request['phone'],
+            'email' => $request['email'],
+            'company_name' => $request['company_name'],
+            'designation' => $request['designation'],
+            'city' => $request['city'],
+            'source' => $request['source'],
+            'status' => $request['status'],
+            'assigned_to' => $request['assigned_to'],
+            'address' => $request['address'],
+            'notes' => $request['notes'],
+        ]);
+
+        return to_route('customers.index');
     }
 
     /**
@@ -60,6 +90,9 @@ class CustomerController extends Controller
      */
     public function destroy(Customer $customer)
     {
-        //
+        $customer->delete();
+
+        return to_route('customers.index');
+
     }
 }

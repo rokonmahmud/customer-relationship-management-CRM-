@@ -1,10 +1,34 @@
-import { Head } from '@inertiajs/react'
+
+import { Head, useForm } from '@inertiajs/react'
 import { Plus } from 'lucide-react'
-import {store} from '@/actions/App/Http/Controllers'
+import {store} from '@/actions/App/Http/Controllers/CustomerController'
 const inputClass =
     'mt-2 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white'
 
 export default function CreateCustomer() {
+
+
+    const {data, setData, submit, processing} = useForm(
+        {
+            'name' : "",
+            'phone' : "", 
+            'email': "",
+            'company_name' : "",
+            'designation' : "",
+            'city' : "",
+            'source' : "",
+            'status' : "",
+            'assigned_to' : "",
+            'address' : "",
+            'notes': "",
+        }
+    );
+
+    const handlesubmit =(e)=>{
+        e.preventDefault()
+        submit(store())
+    }
+
     return (
         <>
             <Head title="Add New Customer" />
@@ -19,15 +43,16 @@ export default function CreateCustomer() {
                     </p>
                 </div>
 
-                <form className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6 dark:border-gray-800 dark:bg-gray-950">
+                <form onSubmit={handlesubmit} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6 dark:border-gray-800 dark:bg-gray-950">
                     <div className="grid gap-5 md:grid-cols-2">
                         <div>
                             <label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Full Name <span className="text-red-500">*</span>
+                                Full Name <xspan className="text-red-500">*</xspan>
                             </label>
                             <input
                                 id="name"
                                 name="name"
+                                onChange={(e)=>setData('name', e.target.value)}
                                 type="text"
                                 aria-required="true"
                                 placeholder="Customer's full name"
@@ -42,6 +67,7 @@ export default function CreateCustomer() {
                             <input
                                 id="phone"
                                 name="phone"
+                                onChange={(e)=>setData('phone', e.target.value)}
                                 type="text"
                                 aria-required="true"
                                 placeholder="01XXXXXXXXX"
@@ -56,6 +82,7 @@ export default function CreateCustomer() {
                             <input
                                 id="email"
                                 name="email"
+                                onChange={(e)=>setData('email', e.target.value)}
                                 type="email"
                                 placeholder="customer@example.com"
                                 className={inputClass}
@@ -70,6 +97,7 @@ export default function CreateCustomer() {
                                 id="company_name"
                                 name="company_name"
                                 type="text"
+                                onChange={(e)=>setData('company_name', e.target.value)}
                                 placeholder="Company name"
                                 className={inputClass}
                             />
@@ -83,6 +111,7 @@ export default function CreateCustomer() {
                                 id="designation"
                                 name="designation"
                                 type="text"
+                                onChange={(e)=>setData('designation', e.target.value)}
                                 placeholder="Designation"
                                 className={inputClass}
                             />
@@ -95,6 +124,7 @@ export default function CreateCustomer() {
                             <input
                                 id="city"
                                 name="city"
+                                onChange={(e)=>setData('city', e.target.value)}
                                 type="text"
                                 placeholder="City"
                                 className={inputClass}
@@ -105,7 +135,8 @@ export default function CreateCustomer() {
                             <label htmlFor="source" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Source
                             </label>
-                            <select id="source" name="source" defaultValue="" className={inputClass}>
+                            <select onChange={(e)=>setData('source', e.target.value)} id="source" name="source" defaultValue="" className={inputClass}>
+
                                 <option value="" disabled>Select source</option>
                                 <option value="Facebook">Facebook</option>
                                 <option value="Website">Website</option>
@@ -122,10 +153,12 @@ export default function CreateCustomer() {
                             <select
                                 id="status"
                                 name="status"
+                                onChange={(e)=>setData('status', e.target.value)}
                                 aria-required="true"
                                 defaultValue="Active"
                                 className={inputClass}
                             >
+                                <option disabled selected >-----</option>
                                 <option value="Active">Active</option>
                                 <option value="Inactive">Inactive</option>
                             </select>
@@ -137,11 +170,13 @@ export default function CreateCustomer() {
                             </label>
                             <select
                                 id="assigned_to"
+                                onChange={(e)=>setData('assigned_to', e.target.value)}
                                 name="assigned_to"
                                 defaultValue=""
                                 className={inputClass}
                             >
                                 <option value="" disabled>Select staff</option>
+                                <option value="1">Sumon</option>
                             </select>
                         </div>
 
@@ -152,6 +187,7 @@ export default function CreateCustomer() {
                             <textarea
                                 id="address"
                                 name="address"
+                                onChange={(e)=>setData('address', e.target.value)}
                                 rows={4}
                                 placeholder="Address"
                                 className={inputClass}
@@ -165,6 +201,7 @@ export default function CreateCustomer() {
                             <textarea
                                 id="notes"
                                 name="notes"
+                                onChange={(e)=>setData('notes', e.target.value)}
                                 rows={4}
                                 placeholder="Notes"
                                 className={inputClass}
@@ -180,11 +217,12 @@ export default function CreateCustomer() {
                             Cancel
                         </button>
                         <button
-                            type="button"
+                            type="submit"
+                            disabled={processing}
                             className="inline-flex items-center justify-center gap-2 rounded-lg bg-black px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-black/25 transition hover:bg-gray-800 hover:shadow-lg hover:shadow-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 dark:bg-white dark:text-black dark:shadow-white/20 dark:hover:bg-gray-200 dark:focus-visible:ring-gray-300 dark:focus-visible:ring-offset-gray-950"
                         >
                             <Plus className="size-4" aria-hidden="true" />
-                            Add Employee
+                           {processing ? 'proceessing...': ' Add Employee'}
                         </button>
                     </div>
                 </form>
